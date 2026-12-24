@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+# your private look, notes and character: never uploaded
+my-style/
+# tools folder made by the installer
+.tools/
+# reels, footage and recordings never belong in this repo
+reels/
+*.mp4
+*.mov
+*.MOV
+*.m4a
+*.wav
