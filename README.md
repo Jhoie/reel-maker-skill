@@ -141,6 +141,7 @@ Your preferences are kept in a private `my-style` folder on your computer. It is
 
 For full videos, including the ones with me in them, come and find me:
 
+- **Instagram:** [@jhoie__](https://www.instagram.com/jhoie__/)
 - **TikTok:** [@thejoyvictor](https://www.tiktok.com/@thejoyvictor)
 - **X (Twitter):** [@Jhoie__](https://x.com/Jhoie__)
 
