@@ -1,0 +1,5 @@
+{
+  "seconds": 12,
+  "music": {"style": "highlife", "lift": [8]},
+  "sounds": [["pop", 4.3], ["pop", 4.5], ["pop", 4.7], ["pop", 4.9], ["pop", 5.1]]
+}
