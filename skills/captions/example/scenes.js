@@ -1,0 +1,10 @@
+// Captions over footage. This demo draws a stand-in "video" so it needs no clips.
+// With your own footage, replace sky(t) and desk(t) with Kit.clip('name',t,{from:sceneStart}).
+const {svg,ap,eo}=Kit;
+const sky=t=>svg(`<defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#27407A"/><stop offset=".55" stop-color="#E98A6B"/><stop offset="1" stop-color="#F7C98B"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#g1)"/><circle cx="720" cy="${980+t*14}" r="150" fill="#FFE7B0"/>`+[0,1,2].map(k=>`<g fill="${['#7A4A63','#4D3355','#2A2140'][k]}">${[...Array(9)].map((_,i)=>{const h=260+((i*7+k*5)%6)*70-k*60;return `<rect x="${i*150-120-t*(k+1)*9}" y="${1500+k*110-h}" width="132" height="1400"/>`}).join('')}</g>`).join(''));
+const desk=t=>svg(`<rect width="1080" height="1920" fill="#2F4A45"/><circle cx="820" cy="560" r="330" fill="#F4D58D" opacity=".28"/><rect y="1290" width="1080" height="700" fill="#A9754A"/><rect x="230" y="830" width="640" height="420" rx="26" fill="#20252B"/><rect x="258" y="858" width="584" height="364" rx="10" fill="#DDE8E4"/><rect x="170" y="1250" width="760" height="44" rx="20" fill="#3A424A"/>${[0,1,2,3,4].map(i=>`<rect x="300" y="${905+i*58}" width="${Math.max(0,Math.min(1,(t-4)*1.6-i*.7))*[430,360,470,300,400][i]}" height="22" rx="11" fill="${i%2?'#5C8D84':'#F08A24'}"/>`).join('')}<g transform="translate(130 1180)"><rect x="-50" y="0" width="110" height="130" rx="18" fill="#F6EEE0"/><path d="M5 0Q-60 -120 -10 -190M5 0Q40 -140 90 -170M5 0Q0 -100 20 -240" stroke="#6FA06A" stroke-width="26" fill="none" stroke-linecap="round"/></g>`);
+const CAPS=[[.2,'I used to spend'],[1.1,'_hours_ on captions',98],[2.4,'now I just say'],[3.2,'*add captions*',120],[4.1,'and every word'],[5.0,'lands _on time_',104],[6.2,"{Let's go!}",150]];
+Reel.scenes=[
+  {at:0, draw:t=>Captions.flip(t,4,'#FF9EC4',sky(t))+Captions.title(t,'How I {caption}|my _videos_',0,3.9)+Captions.cards(t,CAPS)},
+  {at:4, draw:t=>Captions.flip(t,4,'#FF9EC4',desk(t))+Captions.cards(t,CAPS)},
+];
